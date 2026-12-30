@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    font-family: inherit;
+  }
+}
+
+.workbench-grid {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-label-page {
+    position: relative !important;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-label-page.print-page-upright-2x3 {
+    width: 2in !important;
+    height: 3in !important;
+  }
+
+  .print-label-page.print-page-rotated-3x2 {
+    width: 3in !important;
+    height: 2in !important;
+  }
+
+  .print-label-page.print-page-upright-2x4 {
+    width: 2in !important;
+    height: 4in !important;
+  }
+
+  .print-label-page.print-page-rotated-4x2 {
+    width: 4in !important;
+    height: 2in !important;
+  }
+
+  .print-rot-inner-2x3 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2in;
+    height: 3in;
+  }
+
+  .print-rot-inner-2x4 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2in;
+    height: 4in;
+  }
+
+  .print-rot-cw90 {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .print-rot-ccw90 {
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+
+  .print-label-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+.print-only-root {
+  display: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 17, 17, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

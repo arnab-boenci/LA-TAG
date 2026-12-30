@@ -1,0 +1,6 @@
+{
+  "name": "La Trendzo Tag Studio",
+  "description": "Generate 2×3 inch vertical garment price tags auto-rotated for 3×2 inch horizontal thermal rolls, with LTAKA barcodes and batch PDF export for La Trendzo.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
